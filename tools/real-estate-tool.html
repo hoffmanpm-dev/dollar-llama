@@ -43,7 +43,7 @@ body{font-family:Georgia,'Times New Roman',serif;background:#FAF8F3;min-height:1
 .hero-cta:hover{background:#fff;transform:translateY(-1px)}
 .header{background:#2D5016;padding:18px 20px 14px;color:#FFFFFF}
 .header-inner{max-width:960px;margin:0 auto}
-.header h1{font-size:20px;font-weight:400;letter-spacing:0.5px}
+.header h1,.header h2{font-size:20px;font-weight:400;letter-spacing:0.5px}
 .header p{font-size:12px;opacity:0.7;margin-top:2px;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif}
 .content{padding:20px 16px 60px;max-width:960px;margin:0 auto}
 .desktop-layout{display:flex;gap:24px;align-items:flex-start}
@@ -54,7 +54,8 @@ body{font-family:Georgia,'Times New Roman',serif;background:#FAF8F3;min-height:1
 .footer-col h4{color:#FFFFFF;font-size:13px;font-weight:700;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px}
 .footer-col a{color:#B5A99A;text-decoration:none;display:block;line-height:2}
 .footer-col a:hover{color:#FFFFFF}
-.footer-copy{max-width:960px;margin:16px auto 0;padding-top:16px;border-top:1px solid #444444;font-size:11px;color:#7B7368}
+.footer-copy{max-width:960px;margin:16px auto 0;padding-top:16px;border-top:1px solid #444444;font-size:11px;color:#B5A99A}
+.footer-copy a{color:#B5A99A;text-decoration:underline}
 .share-btn{background:#2D5016;box-shadow:none}.share-btn:active{background:#444444}
 .share-toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#3a6b1e;color:#FFFFFF;padding:10px 24px;border-radius:4px;font-size:13px;font-weight:600;opacity:0;transition:opacity 0.3s;pointer-events:none;z-index:100;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif}
 .share-toast.show{opacity:1}
@@ -211,7 +212,7 @@ td.yr{text-align:center;font-weight:700;color:#7B7368}
 
 <div class="header" id="calculator">
   <div class="header-inner">
-    <h1>Dollar Llama Real Estate Tool</h1>
+    <h2>Dollar Llama Real Estate Tool</h2>
     <p>Buy &amp; Hold &middot; BRRRR &middot; Flip</p>
   </div>
 </div>
@@ -228,33 +229,33 @@ td.yr{text-align:center;font-weight:700;color:#7B7368}
     <div class="sec-body open" id="secProp">
       <div class="err-msg" id="addrErr">Please fill in all address fields before calculating.</div>
       <div class="field">
-        <label>Street Address<span class="req">*</span></label>
+        <label for="addrStreet">Street Address<span class="req">*</span></label>
         <input type="text" class="addr-input" id="addrStreet" placeholder="123 Main St">
       </div>
       <div class="field">
-        <label>Unit / Apt <span class="help">(optional)</span></label>
+        <label for="addrUnit">Unit / Apt <span class="help">(optional)</span></label>
         <input type="text" class="addr-input" id="addrUnit" placeholder="Apt 2B">
       </div>
       <div class="addr-row">
         <div class="field" style="flex:2">
-          <label>City<span class="req">*</span></label>
+          <label for="addrCity">City<span class="req">*</span></label>
           <input type="text" class="addr-input" id="addrCity" placeholder="City">
         </div>
         <div class="field" style="flex:1">
-          <label>State<span class="req">*</span></label>
+          <label for="addrState">State<span class="req">*</span></label>
           <input type="text" class="addr-input" id="addrState" placeholder="ST" maxlength="2" style="text-transform:uppercase">
         </div>
       </div>
       <div class="field" style="max-width:160px">
-        <label>ZIP Code<span class="req">*</span></label>
+        <label for="addrZip">ZIP Code<span class="req">*</span></label>
         <input type="text" class="addr-input" id="addrZip" placeholder="12345" inputmode="numeric" maxlength="10">
       </div>
       <div class="field">
         <label>Number of Units</label>
         <div class="unit-stepper">
-          <button type="button" class="step-btn" id="unitMinus">−</button>
+          <button type="button" class="step-btn" id="unitMinus" aria-label="Remove a unit">−</button>
           <span class="unit-count" id="unitCount">1</span>
-          <button type="button" class="step-btn" id="unitPlus">+</button>
+          <button type="button" class="step-btn" id="unitPlus" aria-label="Add a unit">+</button>
         </div>
       </div>
       <div id="unitCards"></div>
@@ -267,9 +268,9 @@ td.yr{text-align:center;font-weight:700;color:#7B7368}
       <span>Deal Inputs</span><span class="arrow" id="arrowDeal" style="transform:rotate(90deg)">›</span>
     </button>
     <div class="sec-body open" id="secDeal">
-      <div class="field"><label>Purchase Price</label>
+      <div class="field"><label for="purchasePrice">Purchase Price</label>
         <div class="iw"><span class="pre">$</span><input type="number" inputmode="decimal" id="purchasePrice" value="120000" step="1000"></div></div>
-      <div class="field"><label>Rehab Budget</label></div>
+      <div class="field"><label for="rehabBudget">Rehab Budget</label></div>
       <div class="rehab-toggle" id="rehabToggle">
         <button type="button" class="rehab-opt active" data-mode="total">Total Cost</button>
         <button type="button" class="rehab-opt" data-mode="sqft">Per Sq Ft</button>
@@ -278,21 +279,21 @@ td.yr{text-align:center;font-weight:700;color:#7B7368}
         <div class="field"><div class="iw"><span class="pre">$</span><input type="number" inputmode="decimal" id="rehabBudget" value="30000" step="1000"></div></div>
       </div>
       <div id="rehabSqft" style="display:none">
-        <div class="field"><label>Square Footage</label>
+        <div class="field"><label for="sqft">Square Footage</label>
           <div class="iw"><input type="number" inputmode="decimal" id="sqft" value="1200" step="100"><span class="suf">sq ft</span></div></div>
-        <div class="field"><label>Cost per Sq Ft</label>
+        <div class="field"><label for="costPerSqft">Cost per Sq Ft</label>
           <div class="iw"><span class="pre">$</span><input type="number" inputmode="decimal" id="costPerSqft" value="25" step="1"><span class="suf">/sq ft</span></div></div>
         <div class="io-label">Calculated rehab: <span id="calcRehab">$30,000</span></div>
       </div>
-      <div class="field"><label>After Repair Value (ARV)</label>
+      <div class="field"><label for="arv">After Repair Value (ARV)</label>
         <div class="iw"><span class="pre">$</span><input type="number" inputmode="decimal" id="arv" value="200000" step="1000"></div></div>
       <button type="button" class="lookup-btn" id="lookupBtn">&#128269; Estimate Tax &amp; Insurance (State Average)</button>
       <div id="lookupStatus"></div>
-      <div class="field"><label>Monthly Insurance</label>
+      <div class="field"><label for="monthlyInsurance">Monthly Insurance</label>
         <div class="iw"><span class="pre">$</span><input type="number" inputmode="decimal" id="monthlyInsurance" value="150" step="10"></div></div>
-      <div class="field"><label>Monthly Property Tax</label>
+      <div class="field"><label for="monthlyTax">Monthly Property Tax</label>
         <div class="iw"><span class="pre">$</span><input type="number" inputmode="decimal" id="monthlyTax" value="200" step="10"></div></div>
-      <div class="field"><label>Selling Costs <span class="help">agent + closing</span></label>
+      <div class="field"><label for="sellCostPct">Selling Costs <span class="help">agent + closing</span></label>
         <div class="iw"><input type="number" inputmode="decimal" id="sellCostPct" value="6" step="0.5"><span class="suf">%</span></div></div>
     </div>
   </div>
@@ -304,28 +305,28 @@ td.yr{text-align:center;font-weight:700;color:#7B7368}
     </button>
     <div class="sec-body" id="secFin">
       <div style="font-size:12px;font-weight:700;color:#7B7368;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif">Buy &amp; Hold Loan</div>
-      <div class="field"><label>Down Payment</label>
+      <div class="field"><label for="downPct">Down Payment</label>
         <div class="iw"><input type="number" inputmode="decimal" id="downPct" value="20" step="1"><span class="suf">%</span></div></div>
-      <div class="field"><label>Mortgage Rate</label>
+      <div class="field"><label for="bhRate">Mortgage Rate</label>
         <div class="iw"><input type="number" inputmode="decimal" id="bhRate" value="7.0" step="0.1"><span class="suf">%</span></div></div>
-      <div class="field"><label>Loan Term</label>
+      <div class="field"><label for="bhTermYears">Loan Term</label>
         <div class="iw"><input type="number" inputmode="decimal" id="bhTermYears" value="30" step="1"><span class="suf">years</span></div></div>
 
       <div style="border-top:1px solid #E8E3D8;margin:16px 0;padding-top:16px">
         <div style="font-size:12px;font-weight:700;color:#7B7368;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif">BRRRR Refinance</div>
       </div>
-      <div class="field"><label>Refinance Rate</label>
+      <div class="field"><label for="refiRate">Refinance Rate</label>
         <div class="iw"><input type="number" inputmode="decimal" id="refiRate" value="7.0" step="0.1"><span class="suf">%</span></div></div>
-      <div class="field"><label>Refinance LTV</label>
+      <div class="field"><label for="refiLtv">Refinance LTV</label>
         <div class="iw"><input type="number" inputmode="decimal" id="refiLtv" value="75" step="1"><span class="suf">%</span></div></div>
-      <div class="field"><label>Refi Loan Term</label>
+      <div class="field"><label for="refiTermYears">Refi Loan Term</label>
         <div class="iw"><input type="number" inputmode="decimal" id="refiTermYears" value="30" step="1"><span class="suf">years</span></div></div>
       <div class="tog-row">
         <span>Interest-Only Period</span>
-        <button type="button" class="tog-btn" id="ioToggle"><div class="tog-k"></div></button>
+        <button type="button" class="tog-btn" id="ioToggle" aria-label="Interest-only period" aria-pressed="false"><div class="tog-k"></div></button>
       </div>
       <div id="ioFields" style="display:none">
-        <div class="field"><label>I/O Period</label>
+        <div class="field"><label for="ioYears">I/O Period</label>
           <div class="iw"><input type="number" inputmode="decimal" id="ioYears" value="3" step="1"><span class="suf">years</span></div></div>
         <div class="io-label">Loan amortizes fully after I/O period</div>
       </div>
@@ -335,25 +336,25 @@ td.yr{text-align:center;font-weight:700;color:#7B7368}
       </div>
       <div class="tog-row">
         <span>Use Hard Money / Bridge Loan</span>
-        <button type="button" class="tog-btn" id="hmToggle"><div class="tog-k"></div></button>
+        <button type="button" class="tog-btn" id="hmToggle" aria-label="Use hard money or bridge loan" aria-pressed="false"><div class="tog-k"></div></button>
       </div>
       <div class="hm-fields" id="hmFields">
-        <div class="field"><label>Hard Money Rate</label>
+        <div class="field"><label for="hmRate">Hard Money Rate</label>
           <div class="iw"><input type="number" inputmode="decimal" id="hmRate" value="12" step="0.1"><span class="suf">%</span></div></div>
-        <div class="field"><label>Origination Points</label>
+        <div class="field"><label for="hmPoints">Origination Points</label>
           <div class="iw"><input type="number" inputmode="decimal" id="hmPoints" value="2" step="0.5"><span class="suf">%</span></div></div>
-        <div class="field"><label>Loan-to-Cost (LTC)</label>
+        <div class="field"><label for="hmLtc">Loan-to-Cost (LTC)</label>
           <div class="iw"><input type="number" inputmode="decimal" id="hmLtc" value="85" step="1"><span class="suf">%</span></div></div>
-        <div class="field"><label>Loan Term</label>
+        <div class="field"><label for="hmTermMonths">Loan Term</label>
           <div class="iw"><input type="number" inputmode="decimal" id="hmTermMonths" value="12" step="1"><span class="suf">months</span></div></div>
       </div>
 
       <div style="border-top:1px solid #E8E3D8;margin:16px 0;padding-top:16px">
         <div style="font-size:12px;font-weight:700;color:#7B7368;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif">Flip Timeline</div>
       </div>
-      <div class="field"><label>Holding Period</label>
+      <div class="field"><label for="flipHoldMonths">Holding Period</label>
         <div class="iw"><input type="number" inputmode="decimal" id="flipHoldMonths" value="6" step="1"><span class="suf">months</span></div></div>
-      <div class="field"><label>Monthly Holding Costs <span class="help">utils, lawn, etc.</span></label>
+      <div class="field"><label for="flipHoldCostMo">Monthly Holding Costs <span class="help">utils, lawn, etc.</span></label>
         <div class="iw"><span class="pre">$</span><input type="number" inputmode="decimal" id="flipHoldCostMo" value="500" step="50"></div></div>
     </div>
   </div>
@@ -364,19 +365,19 @@ td.yr{text-align:center;font-weight:700;color:#7B7368}
       <span>Assumptions</span><span class="arrow" id="arrowAss">›</span>
     </button>
     <div class="sec-body" id="secAss">
-      <div class="field"><label>Closing Costs <span class="help">of loan/purchase</span></label>
+      <div class="field"><label for="closingCostPct">Closing Costs <span class="help">of loan/purchase</span></label>
         <div class="iw"><input type="number" inputmode="decimal" id="closingCostPct" value="3" step="0.5"><span class="suf">%</span></div></div>
-      <div class="field"><label>Vacancy Rate</label>
+      <div class="field"><label for="vacancyPct">Vacancy Rate</label>
         <div class="iw"><input type="number" inputmode="decimal" id="vacancyPct" value="5" step="1"><span class="suf">%</span></div></div>
-      <div class="field"><label>Property Management <span class="help">of eff. rent</span></label>
+      <div class="field"><label for="mgmtPct">Property Management <span class="help">of eff. rent</span></label>
         <div class="iw"><input type="number" inputmode="decimal" id="mgmtPct" value="8" step="1"><span class="suf">%</span></div></div>
-      <div class="field"><label>CapEx / Maintenance <span class="help">of eff. rent</span></label>
+      <div class="field"><label for="capexPct">CapEx / Maintenance <span class="help">of eff. rent</span></label>
         <div class="iw"><input type="number" inputmode="decimal" id="capexPct" value="5" step="1"><span class="suf">%</span></div></div>
-      <div class="field"><label>Annual Rent Growth</label>
+      <div class="field"><label for="rentGrowth">Annual Rent Growth</label>
         <div class="iw"><input type="number" inputmode="decimal" id="rentGrowth" value="3" step="0.5"><span class="suf">%</span></div></div>
-      <div class="field"><label>Annual Appreciation</label>
+      <div class="field"><label for="appreciation">Annual Appreciation</label>
         <div class="iw"><input type="number" inputmode="decimal" id="appreciation" value="3" step="0.5"><span class="suf">%</span></div></div>
-      <div class="field"><label>Annual Expense Growth</label>
+      <div class="field"><label for="expenseGrowth">Annual Expense Growth</label>
         <div class="iw"><input type="number" inputmode="decimal" id="expenseGrowth" value="2" step="0.5"><span class="suf">%</span></div></div>
     </div>
   </div>
@@ -551,7 +552,7 @@ td.yr{text-align:center;font-weight:700;color:#7B7368}
     <h3>Get your analysis emailed to you</h3>
     <p>Enter your email to receive a copy (optional).</p>
     <form id="emailForm">
-      <input type="email" name="email" id="emailInput" placeholder="you@example.com" required>
+      <input type="email" aria-label="Email address" name="email" id="emailInput" placeholder="you@example.com" required>
       <input type="hidden" id="emailAddr">
       <button type="submit" class="email-submit">Send &amp; Download</button>
     </form>
@@ -579,7 +580,7 @@ td.yr{text-align:center;font-weight:700;color:#7B7368}
       <a href="../blog.html">All Posts</a>
     </div>
   </div>
-  <div class="footer-copy">The views expressed on this site are my own and do not reflect the views of ArchBridge Family Office or its clients. All content is for educational and informational purposes only and is not investment, legal, or tax advice, and is not an offer or solicitation to buy or sell any security. Nothing here creates an advisory or client relationship. Consult a qualified professional about your own situation. &copy; 2026 Dollar Llama. All rights reserved.</div>
+  <div class="footer-copy">The views expressed on this site are my own and do not reflect the views of ArchBridge Family Office or its clients. All content is for educational and informational purposes only and is not investment, legal, or tax advice, and is not an offer or solicitation to buy or sell any security. Nothing here creates an advisory or client relationship. Consult a qualified professional about your own situation. &copy; 2026 Dollar Llama. All rights reserved. &middot; <a href="/accessibility.html">Accessibility</a></div>
 </footer>
 
 <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
@@ -1464,5 +1465,6 @@ if(fromURL)setTimeout(function(){calculate()},200);
 })();
 </script>
 <!-- service worker removed for Dollar Llama integration -->
+<script>/* keep toggle state readable by screen readers */document.querySelectorAll(".tog-btn").forEach(function(b){new MutationObserver(function(){b.setAttribute("aria-pressed",b.classList.contains("on")?"true":"false")}).observe(b,{attributes:true,attributeFilter:["class"]})});</script>
 </body>
 </html>

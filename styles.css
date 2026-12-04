@@ -6,7 +6,7 @@
   --cream: #FAF8F3;
   --cream-dark: #F0EDE5;
   --gray: #666666;
-  --gray-light: #999999;
+  --gray-light: #6E6E6E;
   --border: #E0DDD5;
   --white: #FFFFFF;
   --highlight: #FFF3CD;
@@ -232,6 +232,17 @@ h1 {
 }
 
 h1:first-child { margin-top: 0; }
+
+h2.h1-style {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--green);
+  margin: 48px 0 20px;
+  line-height: 1.25;
+}
+
+@media (max-width: 768px) { h2.h1-style { font-size: 30px; } }
 
 h2 {
   font-family: var(--font-heading);
@@ -480,12 +491,14 @@ a:hover { color: var(--green-light); }
   padding: 28px;
 }
 
+.feature-card h2,
 .feature-card h3 {
   font-family: var(--font-heading);
   font-size: 18px;
   font-weight: 700;
   color: var(--charcoal);
   margin-bottom: 10px;
+  margin-top: 0;
 }
 
 .feature-card p {
@@ -510,7 +523,7 @@ a:hover { color: var(--green-light); }
 /* ---- FOOTER ---- */
 .site-footer {
   background: var(--charcoal);
-  color: #999;
+  color: #BBBBBB;
   padding: 40px 24px;
   text-align: center;
   font-family: var(--font-heading);
@@ -526,7 +539,7 @@ a:hover { color: var(--green-light); }
 
 .disclaimer {
   font-size: 12px;
-  color: #777;
+  color: #AAAAAA;
   margin-bottom: 12px;
   font-style: italic;
 }
